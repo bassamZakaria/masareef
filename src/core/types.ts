@@ -53,3 +53,44 @@ export type ParsedNotice = {
 };
 
 export type ParsedSms = ParsedTxn | ParsedStatement | ParsedNotice;
+
+export enum AccountKind {
+  Account = "account",
+  Card = "card",
+  Cash = "cash",
+}
+
+export enum TxnSource {
+  Sms = "sms",
+  Manual = "manual",
+}
+
+export type Account = {
+  id: string;
+  bank: BankId | null;
+  kind: AccountKind;
+  name: string;
+  last4: string | null;
+  currency: string;
+  openingPiastres: number;
+};
+
+export type Txn = {
+  id: string;
+  accountId: string | null;
+  direction: Direction;
+  amountPiastres: number;
+  currency: string;
+  category: Category;
+  merchant: string;
+  occurredOn: string;
+  source: TxnSource;
+  smsHash: string | null;
+  note: string;
+};
+
+export type Budget = {
+  category: Category;
+  month: string;
+  limitPiastres: number;
+};
