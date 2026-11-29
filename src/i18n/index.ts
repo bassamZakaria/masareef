@@ -1,3 +1,4 @@
+/* eslint-disable import/no-named-as-default-member */
 import { getLocales } from "expo-localization";
 import * as Updates from "expo-updates";
 import i18n from "i18next";
@@ -17,7 +18,7 @@ export const LANGUAGE_SETTING = "language";
 export const deviceLanguage = (): Language =>
   getLocales()[0]?.languageCode === Language.Ar ? Language.Ar : Language.En;
 
-i18n.use(initReactI18next).init({
+void i18n.use(initReactI18next).init({
   resources: { en: { translation: en }, ar: { translation: ar } },
   lng: deviceLanguage(),
   fallbackLng: Language.En,
