@@ -135,3 +135,7 @@ describe("review fixes", () => {
 test("a debit that names where the money was credited is money out", () => {
   expect(txn("HSBC: Your account has been debited EGP 500.00 on 01SEP26 and credited to account 5678.").direction).toBe(Direction.Out);
 });
+
+test("money transferred from someone else is money in", () => {
+  expect(txn("HSBC: Your account has been credited EGP 500.00 on 01SEP26, transferred from A. Ali").direction).toBe(Direction.In);
+});

@@ -43,6 +43,9 @@ test("messages the user deleted are not planned again", () => {
 
 test("ignored messages are reported as skipped, not as nothing found", () => {
   const [row] = planIngest([F.HSBC_CARD_PURCHASE], ACCOUNTS, F.NOW, id);
-  expect(countTransactions([F.HSBC_CARD_PURCHASE, F.HSBC_SECURITY_NOTICE], F.NOW)).toBe(1);
-  expect(row.smsHash).toBeTruthy();
+  const ignored = new Set([row.smsHash!]);
+  const texts = [F.HSBC_CARD_PURCHASE, F.HSBC_SECURITY_NOTICE];
+  const planned = planIngest(texts, ACCOUNTS, F.NOW, id, ignored);
+  expect(planned).toEqual([]);
+  expect(countTransactions(texts, F.NOW) - planned.length).toBe(1);
 });
