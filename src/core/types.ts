@@ -1,0 +1,55 @@
+export enum Direction {
+  In = "in",
+  Out = "out",
+}
+
+export enum BankId {
+  HSBC = "hsbc",
+  NBE = "nbe",
+}
+
+export enum ParsedKind {
+  Txn = "txn",
+  Statement = "statement",
+  Notice = "notice",
+}
+
+export enum Category {
+  Groceries = "groceries",
+  Dining = "dining",
+  Transport = "transport",
+  Bills = "bills",
+  Health = "health",
+  Shopping = "shopping",
+  Transfers = "transfers",
+  Income = "income",
+  Other = "other",
+}
+
+export type ParsedTxn = {
+  kind: ParsedKind.Txn;
+  bank: BankId | null;
+  direction: Direction;
+  amountPiastres: number;
+  currency: string;
+  occurredOn: string;
+  last4: string | null;
+  merchant: string;
+  transfer: boolean;
+  text: string;
+};
+
+export type ParsedStatement = {
+  kind: ParsedKind.Statement;
+  bank: BankId | null;
+  last4: string | null;
+  owedPiastres: number | null;
+  text: string;
+};
+
+export type ParsedNotice = {
+  kind: ParsedKind.Notice;
+  text: string;
+};
+
+export type ParsedSms = ParsedTxn | ParsedStatement | ParsedNotice;
