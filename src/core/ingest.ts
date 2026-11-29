@@ -1,0 +1,30 @@
+import { categorize } from "./categories";
+import { matchAccount } from "./matching";
+import { parseSms, smsHash, splitMessages } from "./parser";
+import { ParsedKind, TxnSource, type Account, type Txn } from "./types";
+
+export function planIngest(texts: string[], accounts: Account[], now: Date, newId: () => string): Txn[] {
+  const seen = new Set<string>();
+  const rows: Txn[] = [];
+  for (const text of texts.flatMap(splitMessages)) {
+    const hash = smsHash(text);
+    if (seen.has(hash)) continue;
+    seen.add(hash);
+    const p = parseSms(text, now);
+    if (p?.kind !== ParsedKind.Txn) continue;
+    rows.push({
+      id: newId(),
+      accountId: matchAccount(p, accounts),
+      direction: p.direction,
+      amountPiastres: p.amountPiastres,
+      currency: p.currency,
+      category: categorize(p.merchant, p.direction, p.transfer),
+      merchant: p.merchant,
+      occurredOn: p.occurredOn,
+      source: TxnSource.Sms,
+      smsHash: hash,
+      note: "",
+    });
+  }
+  return rows;
+}
