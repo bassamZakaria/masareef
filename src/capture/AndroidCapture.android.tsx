@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 import { PermissionsAndroid } from "react-native";
 
 import { useDb, useRefresh } from "@/db/DataProvider";
-import { ingestSmsTexts } from "@/db/repo";
+import { ingestSmsTexts, setSetting } from "@/db/repo";
 import { Button, ButtonKind, Card, Label } from "@/ui";
 import SmsReader from "../../modules/sms-reader";
+
+import { LAST_SMS_SYNC_SETTING } from "./useAndroidCapture.android";
 
 const HISTORY_DAYS = 90;
 
@@ -25,11 +27,13 @@ export function AndroidCapture() {
     const ok = Object.values(res).every((r) => r === PermissionsAndroid.RESULTS.GRANTED);
     setGranted(ok);
     setDenied(!ok);
+    if (ok) await setSetting(db, LAST_SMS_SYNC_SETTING, String(Date.now()));
   };
 
   const importHistory = async () => {
     if (!SmsReader) return;
     const texts = await SmsReader.readInbox(Date.now() - HISTORY_DAYS * 86_400_000);
+    await setSetting(db, LAST_SMS_SYNC_SETTING, String(Date.now()));
     const { added, skipped } = await ingestSmsTexts(db, texts, new Date());
     refresh();
     setResult(added + skipped === 0 ? t("paste.nothing") : t("paste.result", { added, skipped }));
