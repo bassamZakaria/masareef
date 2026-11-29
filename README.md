@@ -1,6 +1,6 @@
 # Masareef (مصاريف)
 
-An expense tracker for Egypt that reads your bank SMS alerts and turns them into a ledger, with budgets and spending insights. Arabic and English, fully offline: your data never leaves the phone.
+An expense tracker for Egypt that reads your bank SMS alerts and turns them into a ledger, with budgets and spending insights. Arabic and English, fully offline: the app never sends your data anywhere.
 
 <p>
   <img src="docs/screenshots/07-home.png" width="200" alt="Home: month spend against budget" />
@@ -19,7 +19,9 @@ An expense tracker for Egypt that reads your bank SMS alerts and turns them into
 
 ## Privacy
 
-No account, no server, no analytics. Everything is stored in SQLite on the device. There is no backup yet: uninstalling the app deletes your data.
+No account, no server, no analytics: the app makes no network calls. Everything is stored in SQLite on the device and is excluded from Android backups. On iPhone, app data is part of your own device or iCloud backup like any app's. There is no in-app backup yet: uninstalling the app deletes your data.
+
+SMS sender names are not authenticated by carriers, so a spoofed message that looks like a bank alert can still be recorded; you can delete it, and it will not come back.
 
 ## Stack
 

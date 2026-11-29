@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   I18nManager, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
-  type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
+  type AccessibilityProps, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -25,7 +25,7 @@ export function Title({ children }: { children: ReactNode }) {
 }
 
 export function Label({ children, soft, style, numberOfLines, accessibilityLiveRegion }: {
-  children: ReactNode; soft?: boolean; style?: StyleProp<TextStyle>; numberOfLines?: number; accessibilityLiveRegion?: "polite" | "assertive";
+  children: ReactNode; soft?: boolean; style?: StyleProp<TextStyle>; numberOfLines?: number; accessibilityLiveRegion?: AccessibilityProps["accessibilityLiveRegion"];
 }) {
   const c = useColors();
   return <Text numberOfLines={numberOfLines} accessibilityLiveRegion={accessibilityLiveRegion} style={[{ color: soft ? c.textSoft : c.text, fontSize: font.md }, style]}>{children}</Text>;
@@ -70,9 +70,10 @@ export function Field({ label, error, ...input }: TextInputProps & { label: stri
       <Label soft>{label}</Label>
       <TextInput
         accessibilityLabel={label}
+        accessibilityHint={error ?? undefined}
         placeholderTextColor={c.textSoft}
         {...input}
-        style={[styles.input, { color: c.text, borderColor: error ? c.danger : c.border, backgroundColor: c.surface, textAlign: I18nManager.isRTL ? "right" : "left" }, input.style]}
+        style={[styles.input, { color: c.text, borderColor: error ? c.danger : c.borderStrong, backgroundColor: c.surface, textAlign: I18nManager.isRTL ? "right" : "left" }, input.style]}
       />
       {error ? <Text style={{ color: c.danger, fontSize: font.sm }}>{error}</Text> : null}
     </View>
@@ -86,7 +87,7 @@ export function Chip({ label, selected, onPress }: { label: string; selected: bo
       accessibilityRole="button"
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={[styles.chip, { borderColor: selected ? c.accent : c.border, backgroundColor: selected ? c.accentSoft : c.surface }]}>
+      style={[styles.chip, { borderColor: selected ? c.accent : c.borderStrong, backgroundColor: selected ? c.accentSoft : c.surface }]}>
       <Text style={{ color: selected ? c.accent : c.text, fontSize: font.sm, fontWeight: selected ? "600" : "400" }}>{label}</Text>
     </Pressable>
   );
@@ -110,12 +111,13 @@ export function Row({ children, onPress, label }: { children: ReactNode; onPress
   );
 }
 
-export function Progress({ ratio, neutral }: { ratio: number; neutral?: boolean }) {
+export function Progress({ ratio, neutral, label }: { ratio: number; neutral?: boolean; label?: string }) {
   const c = useColors();
   const color = neutral ? c.accent : ratio > 1 ? c.danger : ratio > 0.85 ? c.warning : c.accent;
   return (
     <View
       accessibilityRole="progressbar"
+      accessibilityLabel={label}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(Math.min(ratio, 1) * 100) }}
       style={[styles.track, { backgroundColor: c.border }]}>
       <View style={{ width: `${Math.min(ratio, 1) * 100}%`, backgroundColor: color, height: "100%", borderRadius: radius.sm }} />
@@ -149,7 +151,7 @@ const styles = StyleSheet.create({
   card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, padding: space.lg, gap: space.md },
   button: { minHeight: 48, borderRadius: radius.md, borderWidth: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: space.lg },
   input: { minHeight: 48, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md, fontSize: font.md },
-  chip: { minHeight: 36, paddingHorizontal: space.md, borderRadius: 999, borderWidth: 1, justifyContent: "center" },
+  chip: { minHeight: 44, paddingHorizontal: space.md, borderRadius: 999, borderWidth: 1, justifyContent: "center" },
   chipRow: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, paddingVertical: space.md, borderBottomWidth: StyleSheet.hairlineWidth, minHeight: 48 },
   track: { height: 8, borderRadius: radius.sm, overflow: "hidden" },

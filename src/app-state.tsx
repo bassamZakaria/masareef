@@ -18,11 +18,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     (async () => {
-      const stored = (await getSetting(db, LANGUAGE_SETTING)) as Language | null;
-      const lang = stored ?? deviceLanguage();
-      setLang(lang);
-      setOnboarded((await getSetting(db, ONBOARDED_SETTING)) === "1");
-      setReady(true);
+      let lang = deviceLanguage();
+      try {
+        const stored = await getSetting(db, LANGUAGE_SETTING);
+        if (stored === Language.Ar || stored === Language.En) lang = stored;
+        setLang(lang);
+        setOnboarded((await getSetting(db, ONBOARDED_SETTING)) === "1");
+      } finally {
+        setReady(true);
+      }
       await applyLanguage(lang);
     })();
   }, [db]);

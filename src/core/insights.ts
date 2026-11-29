@@ -1,7 +1,5 @@
 import { previousMonth } from "./dates";
-import { Category, Direction, type Budget, type Txn } from "./types";
-
-const HOME_CURRENCY = "EGP";
+import { Category, Direction, HOME_CURRENCY, type Budget, type Txn } from "./types";
 
 const isSpend = (t: Txn, month: string) =>
   t.direction === Direction.Out &&

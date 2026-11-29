@@ -1,3 +1,5 @@
+export const HOME_CURRENCY = "EGP";
+
 export enum Direction {
   In = "in",
   Out = "out",

@@ -4,8 +4,9 @@ import { View } from "react-native";
 
 import { currentMonth, previousMonth, shiftMonth } from "@/core/dates";
 import { byCategory, compareMonths, topMerchants } from "@/core/insights";
+import { HOME_CURRENCY } from "@/core/types";
 import { useQuery } from "@/db/DataProvider";
-import { listTxns } from "@/db/repo";
+import { listTxnsBetween } from "@/db/repo";
 import { formatMoney } from "@/format";
 import { space, useColors } from "@/theme";
 import { Card, Empty, Label, MonthSwitcher, Progress, Row, Screen } from "@/ui";
@@ -14,12 +15,11 @@ export default function Insights() {
   const { t } = useTranslation();
   const c = useColors();
   const [month, setMonth] = useState(currentMonth());
-  const all = useQuery((db) => listTxns(db), []) ?? [];
-  const txns = all.filter((x) => x.occurredOn.startsWith(month) || x.occurredOn.startsWith(previousMonth(month)));
+  const txns = useQuery((db) => listTxnsBetween(db, previousMonth(month), month), [month]) ?? [];
   const cats = byCategory(txns, month);
   const cmp = compareMonths(txns, month);
   const top = topMerchants(txns, month, 5);
-  const hasForeign = txns.some((x) => x.occurredOn.startsWith(month) && x.currency !== "EGP");
+  const hasForeign = txns.some((x) => x.occurredOn.startsWith(month) && x.currency !== HOME_CURRENCY);
 
   const delta =
     cmp.deltaPct === null ? t("insights.noPrevious")
@@ -45,7 +45,7 @@ export default function Insights() {
                   <Label>{t(`categories.${x.category}`)}</Label>
                   <Label>{formatMoney(x.piastres)}</Label>
                 </View>
-                <Progress neutral ratio={x.piastres / cats[0].piastres} />
+                <Progress neutral label={t(`categories.${x.category}`)} ratio={x.piastres / cats[0].piastres} />
               </View>
             ))}
           </Card>

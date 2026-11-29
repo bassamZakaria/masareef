@@ -2,7 +2,7 @@ import { AccountKind, type Account, type ParsedTxn } from "./types";
 
 export function matchAccount(p: ParsedTxn, accounts: Account[]): string | null {
   if (p.last4) {
-    const byLast4 = accounts.find((a) => a.last4 === p.last4);
+    const byLast4 = accounts.find((a) => a.last4 === p.last4 && a.bank === p.bank) ?? accounts.find((a) => a.last4 === p.last4);
     if (byLast4) return byLast4.id;
   }
   if (!p.bank) return null;

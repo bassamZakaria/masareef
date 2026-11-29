@@ -63,8 +63,10 @@ appId: dev.bassamzakaria.masareef
     text: "Open|فتح"
     optional: true
 - extendedWaitUntil:
-    visible: "1 added, 0 already recorded"
+    visible: "Add"
     timeout: 10000
+- tapOn: "Add"
+- assertVisible: "1 added, 0 already recorded"
 - tapOn:
     id: "field-paste"
 - inputText: "HSBC: Your Credit Card ending with *** 4417 has been used for EGP 315.50 at SEOUDI on 28AUG26. Your available limit is EGP 21,480.20"

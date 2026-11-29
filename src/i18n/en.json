@@ -43,7 +43,7 @@
   },
   "onboarding": {
     "welcome": "Track your spending from your bank SMS",
-    "welcomeHint": "Everything stays on this phone. No account, no cloud.",
+    "welcomeHint": "No account, no server. Masareef never sends your data anywhere.",
     "language": "Language",
     "banksTitle": "Which banks do you use?",
     "banksHint": "We read alerts from these banks. More banks are coming.",
@@ -91,7 +91,9 @@
     "fromSms": "From SMS",
     "deleteConfirm": "Delete this transaction?",
     "invalidAmount": "Enter an amount above zero",
-    "invalidDate": "Use the format YYYY-MM-DD"
+    "invalidDate": "Use the format YYYY-MM-DD",
+    "a11yOut": "spent",
+    "a11yIn": "received"
   },
   "budgets": {
     "hint": "Set a monthly limit per category. Leave empty for no limit.",
@@ -117,7 +119,7 @@
     "accounts": "Accounts and cards",
     "capture": "Automatic SMS capture",
     "paste": "Paste a bank SMS",
-    "privacy": "Your data never leaves this phone. There is no backup yet: uninstalling the app deletes it.",
+    "privacy": "Masareef never sends your data anywhere: no account, no server. It is not included in Android backups. There is no in-app backup yet: uninstalling the app deletes it.",
     "deleteAccountConfirm": "Delete this account? Its transactions are kept without an account."
   },
   "paste": {

@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AccessibilityInfo } from "react-native";
 
 import { useDb, useRefresh } from "@/db/DataProvider";
 import { ingestSmsTexts } from "@/db/repo";
@@ -18,14 +19,11 @@ export default function Paste() {
   const run = (input: string) =>
     ingestSmsTexts(db, [input], new Date()).then(({ added, skipped }) => {
       refresh();
-      setResult(added + skipped === 0 ? t("paste.nothing") : t("paste.result", { added, skipped }));
+      const message = added + skipped === 0 ? t("paste.nothing") : t("paste.result", { added, skipped });
+      setResult(message);
+      AccessibilityInfo.announceForAccessibility(message);
       if (added + skipped > 0) setText("");
     });
-
-  useEffect(() => {
-    if (sms) void run(sms);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sms]);
 
   return (
     <Screen>

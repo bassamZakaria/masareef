@@ -1,17 +1,17 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert } from "react-native";
+import { AccessibilityInfo, Alert } from "react-native";
 
 import { categorize } from "@/core/categories";
-import { isIsoDate, parseAmount, today } from "@/core/dates";
-import { AccountKind, Category, Direction, TxnSource, type Txn } from "@/core/types";
+import { isIsoDate, normalizeDigits, parseAmount, today } from "@/core/dates";
+import { AccountKind, Category, Direction, HOME_CURRENCY, TxnSource, type Txn } from "@/core/types";
 import { useDb, useQuery, useRefresh } from "@/db/DataProvider";
 import { deleteTxn, getTxn, listAccounts, newId, upsertTxn } from "@/db/repo";
 import { Button, ButtonKind, Card, Chip, ChipRow, Field, HeaderAction, Label, Screen } from "@/ui";
 
 const blank = (): Txn => ({
-  id: newId(), accountId: null, direction: Direction.Out, amountPiastres: 0, currency: "EGP", category: Category.Other,
+  id: newId(), accountId: null, direction: Direction.Out, amountPiastres: 0, currency: HOME_CURRENCY, category: Category.Other,
   merchant: "", occurredOn: today(), source: TxnSource.Manual, smsHash: null, note: "",
 });
 
@@ -27,6 +27,7 @@ export default function TxnScreen() {
   const [tried, setTried] = useState(false);
   const [categoryTouched, setCategoryTouched] = useState(!isNew);
   const [accountTouched, setAccountTouched] = useState(!isNew);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (isNew) return;
@@ -49,10 +50,19 @@ export default function TxnScreen() {
 
   const save = async () => {
     setTried(true);
-    if (amountError || dateError || piastres === null) return;
-    await upsertTxn(db, { ...txn, accountId, amountPiastres: piastres, merchant: txn.merchant.trim() });
-    refresh();
-    router.back();
+    if (amountError || dateError || piastres === null) {
+      AccessibilityInfo.announceForAccessibility(amountError ?? dateError ?? "");
+      return;
+    }
+    if (saving) return;
+    setSaving(true);
+    try {
+      await upsertTxn(db, { ...txn, accountId, amountPiastres: piastres, merchant: txn.merchant.trim() });
+      refresh();
+      router.back();
+    } finally {
+      setSaving(false);
+    }
   };
 
   const remove = () =>
@@ -74,7 +84,7 @@ export default function TxnScreen() {
         </ChipRow>
         <Field testID="field-amount" label={`${t("txn.amount")} (${txn.currency})`} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" error={tried ? amountError : null} autoFocus={isNew} />
         <Field testID="field-merchant" label={t("txn.merchant")} value={txn.merchant} onChangeText={setMerchant} />
-        <Field label={t("txn.date")} value={txn.occurredOn} onChangeText={(occurredOn) => patch({ occurredOn })} error={tried ? dateError : null} />
+        <Field label={t("txn.date")} value={txn.occurredOn} onChangeText={(v) => patch({ occurredOn: normalizeDigits(v) })} error={tried ? dateError : null} />
         <Field label={t("txn.note")} value={txn.note} onChangeText={(note) => patch({ note })} />
       </Card>
       <Card>

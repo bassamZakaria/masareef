@@ -35,3 +35,8 @@ test("SMS from an account the user did not add is kept unassigned", () => {
 test("a pasted block with several alerts is split", () => {
   expect(planIngest([`${F.HSBC_CARD_PURCHASE}\n\n${F.NBE_PURCHASE}`], ACCOUNTS, F.NOW, id)).toHaveLength(2);
 });
+
+test("messages the user deleted are not planned again", () => {
+  const [row] = planIngest([F.HSBC_CARD_PURCHASE], ACCOUNTS, F.NOW, id);
+  expect(planIngest([F.HSBC_CARD_PURCHASE], ACCOUNTS, F.NOW, id, new Set([row.smsHash!]))).toEqual([]);
+});

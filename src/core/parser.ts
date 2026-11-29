@@ -1,9 +1,12 @@
+import { isIsoDate } from "./dates";
 import { BankId, Direction, ParsedKind, type ParsedSms } from "./types";
 
 const N = String.raw`\d[\d,]*(?:\.\d{1,2})?`;
 const MONTHS: Record<string, number> = {
   JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12,
 };
+
+const TXN_VERB = /has been used|debited|credited|transferred|withdraw|reversal|refund|خصم|إضافة|اضافة|تحويل|ايداع|إيداع/i;
 
 const toPiastres = (s: string) => Math.round(Number(s.replace(/,/g, "")) * 100);
 const iso = (y: number, m: number, d: number) =>
@@ -18,13 +21,18 @@ function withYear(month: number, day: number, now: Date): string {
 }
 
 function extractDate(text: string, now: Date): string {
+  const found = findDate(text, now);
+  return found && isIsoDate(found) ? found : iso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+}
+
+function findDate(text: string, now: Date): string | null {
   let m = text.match(/\b(\d{1,2})([A-Z]{3})(\d{2})\b/i);
   if (m && MONTHS[m[2].toUpperCase()]) return iso(2000 + Number(m[3]), MONTHS[m[2].toUpperCase()], Number(m[1]));
   m = text.match(/\b(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})\b/);
   if (m) return iso(Number(m[3]), Number(m[2]), Number(m[1]));
   m = text.match(/يوم\s*(\d{1,2})-(\d{1,2})/);
   if (m) return withYear(Number(m[2]), Number(m[1]), now);
-  return iso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  return null;
 }
 
 function stripAvailable(text: string): string {
@@ -60,7 +68,7 @@ function extractLast4(text: string): string | null {
 function extractMerchant(text: string): string {
   const m =
     text.match(/عند\s+(.+?)(?=\s*(?:يوم|رقم|المتاح|بإستخدام|باستخدام|الساعة)|$)/) ??
-    text.match(/\bat\s+(.+?)(?=\s*(?:on|with|using|for|dated)\b|[.,;]|$)/i) ??
+    text.match(/\bat\s+(.+?)(?=\s+(?:on|with|using|for|dated|has|have|was)\b|[.,;]|$)/i) ??
     text.match(/جم\s*من\s+(.+?)(?=\s*رقم مرجعي|\s*يوم|$)/) ??
     text.match(/إلى\s+(.+?)(?=\s*رقم مرجعي|\s*يوم|$)/);
   return m ? m[1].trim() : "";
@@ -71,9 +79,9 @@ function extractDirection(text: string, sign: string | null): Direction {
   if (sign === "+") return Direction.In;
   if (/تم\s*(?:إضافة|ايداع|إيداع)|لحسابكم/.test(text)) return Direction.In;
   if (/تم\s*خصم|من حسابكم|تم تنفيذ تحويل/.test(text)) return Direction.Out;
+  // "Credit Card" contains "credit": only the whole word "credited" may mark money coming in.
+  if (/\bcredited\b|\brefund|\breversal|deposit|salary|received/i.test(text)) return Direction.In;
   if (/has been used|purchase|withdraw|debited|transferred/i.test(text)) return Direction.Out;
-  // "Credit Card" contains "credit": card wording must be handled above, before this inbound check.
-  if (/\bcredited\b|deposit|salary|received|refund|reversal/i.test(text)) return Direction.In;
   return Direction.Out;
 }
 
@@ -94,9 +102,9 @@ export function parseSms(raw: string, now: Date): ParsedSms | null {
   }
 
   const amount = extractAmount(stripAvailable(text));
-  if (!amount || amount.piastres <= 0) return { kind: ParsedKind.Notice, text };
+  if (!amount || amount.piastres <= 0 || !TXN_VERB.test(text)) return { kind: ParsedKind.Notice, text };
 
-  const transfer = /to your credit card/i.test(text);
+  const transfer = /transferred\b.*\bto your credit card/i.test(text);
   return {
     kind: ParsedKind.Txn,
     bank,

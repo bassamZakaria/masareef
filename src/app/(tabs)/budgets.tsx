@@ -33,7 +33,7 @@ function BudgetRow({ category, month, spent, limit }: { category: Category; mont
         keyboardType="decimal-pad" placeholder="—" error={invalid ? t("txn.invalidAmount") : null} />
       {limit > 0 ? (
         <>
-          <Progress ratio={spent / limit} />
+          <Progress label={t(`categories.${category}`)} ratio={spent / limit} />
           <Label soft style={spent > limit ? { color: c.danger } : undefined}>
             {spent > limit ? t("budgets.over", { amount: formatMoney(spent - limit) }) : t("budgets.spentOf", { spent: formatMoney(spent), limit: formatMoney(limit) })}
           </Label>

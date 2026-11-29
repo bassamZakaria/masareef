@@ -111,3 +111,23 @@ describe("general", () => {
     expect(splitMessages("HSBC: Your Credit Card ending with *** 4417\nhas been used for EGP 10.00 at X on 28AUG26.")).toHaveLength(1);
   });
 });
+
+describe("review fixes", () => {
+  test("merchant names containing 'on' are not cut", () => {
+    expect(txn("HSBC: Your Credit Card ending with *** 4417 has been used for EGP 99.00 at AMAZON on 28AUG26. Your available limit is EGP 1,000.00").merchant).toBe("AMAZON");
+    expect(txn("HSBC: Your Credit Card ending with *** 4417 has been used for EGP 50.00 at BOSTON CAFE on 28AUG26. Your available limit is EGP 1,000.00").merchant).toBe("BOSTON CAFE");
+  });
+
+  test("a reversal to the card is money in, not a transfer", () => {
+    const p = txn("HSBC: A reversal of EGP 315.50 for your purchase at SEOUDI has been credited to your Credit Card ending with *** 4417 on 29AUG26.");
+    expect(p).toMatchObject({ direction: Direction.In, transfer: false, amountPiastres: 31550, last4: "4417" });
+  });
+
+  test("a bank promo with an amount is a notice", () => {
+    expect(parseSms("HSBC: Enjoy 20% cashback up to EGP 500 on your card at NOON until 30SEP26.", F.NOW)?.kind).toBe(ParsedKind.Notice);
+  });
+
+  test("an impossible date falls back to today", () => {
+    expect(txn("تم خصم 100 جم من حسابكم رقم 3381 عند X يوم 31-02 الرصيد المتاح 10.00").occurredOn).toBe("2026-09-05");
+  });
+});

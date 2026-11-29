@@ -9,33 +9,45 @@ import { listAccounts, listTxns } from "@/db/repo";
 import { Button, Card, Chip, ChipRow, Empty, MonthSwitcher, Screen } from "@/ui";
 import { TxnRow } from "@/ui/TxnRow";
 
-const UNASSIGNED = "__unassigned";
+enum AccountFilter {
+  All = "all",
+  Unassigned = "unassigned",
+}
+
+type AccountChoice = AccountFilter | { id: string };
 
 export default function Ledger() {
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ unassigned?: string }>();
   const [month, setMonth] = useState(currentMonth());
-  const [account, setAccount] = useState<string | null>(params.unassigned ? UNASSIGNED : null);
+  const [account, setAccount] = useState<AccountChoice>(params.unassigned ? AccountFilter.Unassigned : AccountFilter.All);
+  const [seenParam, setSeenParam] = useState(params.unassigned);
+  if (params.unassigned !== seenParam) {
+    setSeenParam(params.unassigned);
+    if (params.unassigned) setAccount(AccountFilter.Unassigned);
+  }
+  const unassignedOnly = account === AccountFilter.Unassigned;
+  const selectedId = typeof account === "object" ? account.id : null;
   const [category, setCategory] = useState<Category | null>(null);
   const accounts = useQuery(listAccounts, []) ?? [];
-  const txns = useQuery((db) => listTxns(db, account === UNASSIGNED ? undefined : month), [month, account]) ?? [];
+  const txns = useQuery((db) => listTxns(db, unassignedOnly ? undefined : month), [month, unassignedOnly]) ?? [];
 
   const shown = txns.filter(
     (x) =>
-      (account === null || (account === UNASSIGNED ? x.accountId === null : x.accountId === account)) &&
+      (account === AccountFilter.All || (unassignedOnly ? x.accountId === null : x.accountId === selectedId)) &&
       (category === null || x.category === category),
   );
   const nameOf = (id: string | null) => accounts.find((a) => a.id === id)?.name ?? null;
 
   return (
     <Screen>
-      {account !== UNASSIGNED ? <MonthSwitcher month={month} onChange={(d) => setMonth(shiftMonth(month, d))} /> : null}
+      {!unassignedOnly ? <MonthSwitcher month={month} onChange={(d) => setMonth(shiftMonth(month, d))} /> : null}
       <ChipRow>
-        <Chip label={t("ledger.allAccounts")} selected={account === null} onPress={() => setAccount(null)} />
+        <Chip label={t("ledger.allAccounts")} selected={account === AccountFilter.All} onPress={() => setAccount(AccountFilter.All)} />
         {accounts.map((a) => (
-          <Chip key={a.id} label={a.name} selected={account === a.id} onPress={() => setAccount(a.id)} />
+          <Chip key={a.id} label={a.name} selected={selectedId === a.id} onPress={() => setAccount({ id: a.id })} />
         ))}
-        <Chip label={t("ledger.unassignedOnly")} selected={account === UNASSIGNED} onPress={() => setAccount(UNASSIGNED)} />
+        <Chip label={t("ledger.unassignedOnly")} selected={unassignedOnly} onPress={() => setAccount(AccountFilter.Unassigned)} />
       </ChipRow>
       <ChipRow>
         <Chip label={t("ledger.allCategories")} selected={category === null} onPress={() => setCategory(null)} />

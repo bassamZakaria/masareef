@@ -46,6 +46,22 @@ export async function listTxns(db: SQLiteDatabase, month?: string): Promise<Txn[
   return rows.map(toTxn);
 }
 
+export async function listTxnsBetween(db: SQLiteDatabase, fromMonth: string, toMonth: string): Promise<Txn[]> {
+  const rows = await db.getAllAsync<TxnRow>(
+    "SELECT * FROM transactions WHERE occurred_on >= ? AND occurred_on < ? ORDER BY occurred_on DESC, created_at DESC",
+    `${fromMonth}-01`, `${toMonth}-32`,
+  );
+  return rows.map(toTxn);
+}
+
+export async function listRecentTxns(db: SQLiteDatabase, limit: number): Promise<Txn[]> {
+  return (await db.getAllAsync<TxnRow>("SELECT * FROM transactions ORDER BY occurred_on DESC, created_at DESC LIMIT ?", limit)).map(toTxn);
+}
+
+export async function countUnassigned(db: SQLiteDatabase): Promise<number> {
+  return (await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) AS n FROM transactions WHERE account_id IS NULL"))?.n ?? 0;
+}
+
 export async function getTxn(db: SQLiteDatabase, id: string): Promise<Txn | null> {
   const r = await db.getFirstAsync<TxnRow>("SELECT * FROM transactions WHERE id = ?", id);
   return r ? toTxn(r) : null;
@@ -63,11 +79,25 @@ export async function upsertTxn(db: SQLiteDatabase, t: Txn): Promise<void> {
 }
 
 export async function deleteTxn(db: SQLiteDatabase, id: string): Promise<void> {
-  await db.runAsync("DELETE FROM transactions WHERE id = ?", id);
+  await db.withTransactionAsync(async () => {
+    // Remember deleted SMS so inbox catch-up and history import never bring them back.
+    await db.runAsync("INSERT OR IGNORE INTO ignored_sms (sms_hash) SELECT sms_hash FROM transactions WHERE id = ? AND sms_hash IS NOT NULL", id);
+    await db.runAsync("DELETE FROM transactions WHERE id = ?", id);
+  });
 }
 
-export async function ingestSmsTexts(db: SQLiteDatabase, texts: string[], now: Date): Promise<{ added: number; skipped: number }> {
-  const rows = planIngest(texts, await listAccounts(db), now, newId);
+let ingestQueue: Promise<unknown> = Promise.resolve();
+
+export function ingestSmsTexts(db: SQLiteDatabase, texts: string[], now: Date): Promise<{ added: number; skipped: number }> {
+  // expo-sqlite transactions do not block other callers, so imports must run one at a time.
+  const run = ingestQueue.then(() => ingestNow(db, texts, now));
+  ingestQueue = run.catch(() => undefined);
+  return run;
+}
+
+async function ingestNow(db: SQLiteDatabase, texts: string[], now: Date): Promise<{ added: number; skipped: number }> {
+  const ignored = new Set((await db.getAllAsync<{ sms_hash: string }>("SELECT sms_hash FROM ignored_sms")).map((r) => r.sms_hash));
+  const rows = planIngest(texts, await listAccounts(db), now, newId, ignored);
   let added = 0;
   await db.withTransactionAsync(async () => {
     for (const t of rows) {

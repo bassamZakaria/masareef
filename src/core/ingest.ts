@@ -3,8 +3,14 @@ import { matchAccount } from "./matching";
 import { parseSms, smsHash, splitMessages } from "./parser";
 import { ParsedKind, TxnSource, type Account, type Txn } from "./types";
 
-export function planIngest(texts: string[], accounts: Account[], now: Date, newId: () => string): Txn[] {
-  const seen = new Set<string>();
+export function planIngest(
+  texts: string[],
+  accounts: Account[],
+  now: Date,
+  newId: () => string,
+  ignored: ReadonlySet<string> = new Set(),
+): Txn[] {
+  const seen = new Set<string>(ignored);
   const rows: Txn[] = [];
   for (const text of texts.flatMap(splitMessages)) {
     const hash = smsHash(text);
