@@ -48,3 +48,8 @@ example
 # native (CNG)
 /ios
 /android
+
+# native build output inside local modules
+modules/*/android/build/
+modules/*/android/.cxx/
+modules/*/ios/build/

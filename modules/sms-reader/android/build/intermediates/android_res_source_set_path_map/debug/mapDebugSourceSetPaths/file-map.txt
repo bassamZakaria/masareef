@@ -1,9 +1,0 @@
-dev.bassamzakaria.smsreader.sms-reader-pngs-0 /Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/build/generated/res/pngs/debug
-dev.bassamzakaria.smsreader.sms-reader-updated_navigation_xml-1 /Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/build/generated/updated_navigation_xml/debug
-dev.bassamzakaria.smsreader.sms-reader-mergeDebugResources-2 /Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
-dev.bassamzakaria.smsreader.sms-reader-mergeDebugResources-3 /Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
-dev.bassamzakaria.smsreader.sms-reader-debug-4 /Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/build/intermediates/merged_res/debug/mergeDebugResources
-dev.bassamzakaria.smsreader.sms-reader-debug-5 /Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/build/intermediates/packaged_res/debug/packageDebugResources
-dev.bassamzakaria.smsreader.sms-reader-debug-6 /Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/debug/res
-dev.bassamzakaria.smsreader.sms-reader-main-7 /Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/res
-gradleHome-0 /Users/bassamsalah/.gradle
