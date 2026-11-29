@@ -1,14 +1,14 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";
 
 import { categorize } from "@/core/categories";
 import { isIsoDate, parseAmount, today } from "@/core/dates";
-import { Category, Direction, TxnSource, type Txn } from "@/core/types";
+import { AccountKind, Category, Direction, TxnSource, type Txn } from "@/core/types";
 import { useDb, useQuery, useRefresh } from "@/db/DataProvider";
 import { deleteTxn, getTxn, listAccounts, newId, upsertTxn } from "@/db/repo";
-import { Button, ButtonKind, Card, Chip, ChipRow, Field, Label, Screen } from "@/ui";
+import { Button, ButtonKind, Card, Chip, ChipRow, Field, HeaderAction, Label, Screen } from "@/ui";
 
 const blank = (): Txn => ({
   id: newId(), accountId: null, direction: Direction.Out, amountPiastres: 0, currency: "EGP", category: Category.Other,
@@ -26,6 +26,7 @@ export default function TxnScreen() {
   const [amount, setAmount] = useState("");
   const [tried, setTried] = useState(false);
   const [categoryTouched, setCategoryTouched] = useState(!isNew);
+  const [accountTouched, setAccountTouched] = useState(!isNew);
 
   useEffect(() => {
     if (isNew) return;
@@ -37,6 +38,8 @@ export default function TxnScreen() {
 
   if (!txn) return null;
 
+  const defaultAccountId = (accounts.find((a) => a.kind === AccountKind.Cash) ?? accounts[0])?.id ?? null;
+  const accountId = accountTouched ? txn.accountId : (txn.accountId ?? defaultAccountId);
   const piastres = parseAmount(amount);
   const amountError = piastres === null ? t("txn.invalidAmount") : null;
   const dateError = isIsoDate(txn.occurredOn) ? null : t("txn.invalidDate");
@@ -47,7 +50,7 @@ export default function TxnScreen() {
   const save = async () => {
     setTried(true);
     if (amountError || dateError || piastres === null) return;
-    await upsertTxn(db, { ...txn, amountPiastres: piastres, merchant: txn.merchant.trim() });
+    await upsertTxn(db, { ...txn, accountId, amountPiastres: piastres, merchant: txn.merchant.trim() });
     refresh();
     router.back();
   };
@@ -60,6 +63,7 @@ export default function TxnScreen() {
 
   return (
     <Screen>
+      <Stack.Screen options={{ title: t(isNew ? "txn.newTitle" : "txn.editTitle"), headerRight: () => <HeaderAction title={t("common.save")} onPress={save} /> }} />
       {txn.source === TxnSource.Sms ? <Label soft>{t("txn.fromSms")}</Label> : null}
       <Card>
         <ChipRow>
@@ -68,8 +72,8 @@ export default function TxnScreen() {
               onPress={() => patch(categoryTouched ? { direction: d } : { direction: d, category: categorize(txn.merchant, d, false) })} />
           ))}
         </ChipRow>
-        <Field label={`${t("txn.amount")} (${txn.currency})`} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" error={tried ? amountError : null} autoFocus={isNew} />
-        <Field label={t("txn.merchant")} value={txn.merchant} onChangeText={setMerchant} />
+        <Field testID="field-amount" label={`${t("txn.amount")} (${txn.currency})`} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" error={tried ? amountError : null} autoFocus={isNew} />
+        <Field testID="field-merchant" label={t("txn.merchant")} value={txn.merchant} onChangeText={setMerchant} />
         <Field label={t("txn.date")} value={txn.occurredOn} onChangeText={(occurredOn) => patch({ occurredOn })} error={tried ? dateError : null} />
         <Field label={t("txn.note")} value={txn.note} onChangeText={(note) => patch({ note })} />
       </Card>
@@ -77,9 +81,9 @@ export default function TxnScreen() {
         <Label soft>{t("txn.account")}</Label>
         <ChipRow>
           {accounts.map((a) => (
-            <Chip key={a.id} label={a.name} selected={txn.accountId === a.id} onPress={() => patch({ accountId: a.id })} />
+            <Chip key={a.id} label={a.name} selected={accountId === a.id} onPress={() => { setAccountTouched(true); patch({ accountId: a.id }); }} />
           ))}
-          <Chip label={t("common.unassigned")} selected={txn.accountId === null} onPress={() => patch({ accountId: null })} />
+          <Chip label={t("common.unassigned")} selected={accountId === null} onPress={() => { setAccountTouched(true); patch({ accountId: null }); }} />
         </ChipRow>
       </Card>
       <Card>
@@ -90,7 +94,6 @@ export default function TxnScreen() {
           ))}
         </ChipRow>
       </Card>
-      <Button title={t("common.save")} onPress={save} />
       {!isNew ? <Button title={t("common.delete")} kind={ButtonKind.Danger} onPress={remove} /> : null}
     </Screen>
   );

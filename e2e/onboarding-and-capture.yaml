@@ -2,6 +2,9 @@ appId: dev.bassamzakaria.masareef
 ---
 - launchApp:
     clearState: true
+- tapOn:
+    text: "Open|فتح"
+    optional: true
 - tapOn: "English"
 - extendedWaitUntil:
     visible: "Track your spending from your bank SMS"
@@ -16,18 +19,20 @@ appId: dev.bassamzakaria.masareef
 - tapOn:
     id: "field-name"
 - inputText: "HSBC card"
-- tapOn: "Add your accounts and cards"
+- tapOn:
+    text: "Name"
+    index: 0
 - tapOn:
     id: "field-last4"
 - inputText: "44"
-- tapOn: "Add your accounts and cards"
+- tapOn: "Last 4 digits"
 - tapOn: "Add account"
 - waitForAnimationToEnd
 - assertVisible: "Enter exactly 4 digits, or leave it empty"
 - tapOn:
     id: "field-last4"
 - inputText: "17"
-- tapOn: "Add your accounts and cards"
+- tapOn: "Last 4 digits"
 - tapOn: "Add account"
 - waitForAnimationToEnd
 - assertVisible: ".*4417"
@@ -38,11 +43,13 @@ appId: dev.bassamzakaria.masareef
 - tapOn:
     id: "field-name"
 - inputText: "NBE current"
-- tapOn: "Add your accounts and cards"
+- tapOn:
+    text: "Name"
+    index: 0
 - tapOn:
     id: "field-last4"
 - inputText: "3381"
-- tapOn: "Add your accounts and cards"
+- tapOn: "Last 4 digits"
 - tapOn: "Add account"
 - waitForAnimationToEnd
 - assertVisible: ".*3381"
@@ -58,19 +65,18 @@ appId: dev.bassamzakaria.masareef
 - extendedWaitUntil:
     visible: "1 added, 0 already recorded"
     timeout: 10000
-- openLink: "masareef://paste?sms=%D8%AA%D9%85%20%D8%AE%D8%B5%D9%85%20742%20%D8%AC%D9%85%20%D9%85%D9%86%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%83%D9%85%20%D8%B1%D9%82%D9%85%203381%20%D8%B9%D9%86%D8%AF%20CARREFOUR-Maadi%20%D9%8A%D9%88%D9%85%2003-09%20%D8%A7%D9%84%D8%B1%D8%B5%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%2088250.00"
-- tapOn:
-    text: "Open|فتح"
-    optional: true
-- extendedWaitUntil:
-    visible: "0 added, 1 already recorded"
-    timeout: 10000
 - tapOn:
     id: "field-paste"
 - inputText: "HSBC: Your Credit Card ending with *** 4417 has been used for EGP 315.50 at SEOUDI on 28AUG26. Your available limit is EGP 21,480.20"
 - tapOn: "Paste one or more bank SMS here"
 - tapOn: "Add"
 - assertVisible: "1 added, 0 already recorded"
+- tapOn:
+    id: "field-paste"
+- inputText: "HSBC: Your Credit Card ending with *** 4417 has been used for EGP 315.50 at SEOUDI on 28AUG26. Your available limit is EGP 21,480.20"
+- tapOn: "Paste one or more bank SMS here"
+- tapOn: "Add"
+- assertVisible: "0 added, 1 already recorded"
 - tapOn:
     id: "field-paste"
 - inputText: "Your OTP is 4821. Do not share it."

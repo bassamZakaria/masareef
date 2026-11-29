@@ -35,7 +35,7 @@ export default function Insights() {
           <Card>
             <Label soft>{t("insights.vsLastMonth")}</Label>
             <Label style={{ color: (cmp.deltaPct ?? 0) > 0 ? c.danger : c.income, fontWeight: "600" }}>{delta}</Label>
-            <Label soft>{formatMoney(cmp.current)} · {formatMoney(cmp.previous)}</Label>
+            <Label soft>{t("insights.thisVsLast", { current: formatMoney(cmp.current), previous: formatMoney(cmp.previous) })}</Label>
           </Card>
           <Card>
             <Label soft>{t("insights.byCategory")}</Label>
@@ -45,7 +45,7 @@ export default function Insights() {
                   <Label>{t(`categories.${x.category}`)}</Label>
                   <Label>{formatMoney(x.piastres)}</Label>
                 </View>
-                <Progress ratio={x.piastres / cats[0].piastres} />
+                <Progress neutral ratio={x.piastres / cats[0].piastres} />
               </View>
             ))}
           </Card>

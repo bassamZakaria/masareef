@@ -1,10 +1,46 @@
 {
-  "app": { "name": "Masareef" },
-  "tabs": { "home": "Home", "ledger": "Ledger", "budgets": "Budgets", "insights": "Insights", "settings": "Settings" },
-  "common": { "save": "Save", "cancel": "Cancel", "delete": "Delete", "add": "Add", "next": "Next", "back": "Back", "unassigned": "No account", "prevMonth": "Previous month", "nextMonth": "Next month" },
-  "kinds": { "account": "Bank account", "card": "Credit card", "cash": "Cash" },
-  "banks": { "hsbc": "HSBC", "nbe": "National Bank of Egypt", "none": "Other / cash" },
-  "categories": { "groceries": "Groceries", "dining": "Dining", "transport": "Transport", "bills": "Bills", "health": "Health", "shopping": "Shopping", "transfers": "Transfers", "income": "Income", "other": "Other" },
+  "app": {
+    "name": "Masareef"
+  },
+  "tabs": {
+    "home": "Home",
+    "ledger": "Ledger",
+    "budgets": "Budgets",
+    "insights": "Insights",
+    "settings": "Settings"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "add": "Add",
+    "next": "Next",
+    "back": "Back",
+    "unassigned": "No account",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month"
+  },
+  "kinds": {
+    "account": "Bank account",
+    "card": "Credit card",
+    "cash": "Cash"
+  },
+  "banks": {
+    "hsbc": "HSBC",
+    "nbe": "National Bank of Egypt",
+    "none": "Other / cash"
+  },
+  "categories": {
+    "groceries": "Groceries",
+    "dining": "Dining",
+    "transport": "Transport",
+    "bills": "Bills",
+    "health": "Health",
+    "shopping": "Shopping",
+    "transfers": "Transfers",
+    "income": "Income",
+    "other": "Other"
+  },
   "onboarding": {
     "welcome": "Track your spending from your bank SMS",
     "welcomeHint": "Everything stays on this phone. No account, no cloud.",
@@ -34,7 +70,13 @@
     "unassigned_other": "{{count}} transactions have no account — tap to fix",
     "empty": "No transactions yet. Paste a bank SMS or set up automatic capture in Settings."
   },
-  "ledger": { "allAccounts": "All accounts", "allCategories": "All categories", "empty": "Nothing this month", "addManual": "Add transaction", "unassignedOnly": "No account" },
+  "ledger": {
+    "allAccounts": "All accounts",
+    "allCategories": "All categories",
+    "empty": "Nothing this month",
+    "addManual": "Add transaction",
+    "unassignedOnly": "No account"
+  },
   "txn": {
     "newTitle": "New transaction",
     "editTitle": "Transaction",
@@ -51,7 +93,11 @@
     "invalidAmount": "Enter an amount above zero",
     "invalidDate": "Use the format YYYY-MM-DD"
   },
-  "budgets": { "hint": "Set a monthly limit per category. Leave empty for no limit.", "spentOf": "{{spent}} of {{limit}}", "over": "Over by {{amount}}" },
+  "budgets": {
+    "hint": "Set a monthly limit per category. Leave empty for no limit.",
+    "spentOf": "{{spent}} of {{limit}}",
+    "over": "Over by {{amount}}"
+  },
   "insights": {
     "byCategory": "Where it went",
     "vsLastMonth": "Compared with last month",
@@ -63,10 +109,23 @@
     "times_one": "{{count}} time",
     "times_other": "{{count}} times",
     "empty": "No spending this month yet",
-    "foreignNote": "Foreign-currency charges are listed in the ledger but not counted here."
+    "foreignNote": "Foreign-currency charges are listed in the ledger but not counted here.",
+    "thisVsLast": "This month {{current}} · last month {{previous}}"
   },
-  "settings": { "language": "Language", "accounts": "Accounts and cards", "capture": "Automatic SMS capture", "paste": "Paste a bank SMS", "privacy": "Your data never leaves this phone. There is no backup yet: uninstalling the app deletes it.", "deleteAccountConfirm": "Delete this account? Its transactions are kept without an account." },
-  "paste": { "placeholder": "Paste one or more bank SMS here", "import": "Add", "result": "{{added}} added, {{skipped}} already recorded", "nothing": "No transactions found in that text" },
+  "settings": {
+    "language": "Language",
+    "accounts": "Accounts and cards",
+    "capture": "Automatic SMS capture",
+    "paste": "Paste a bank SMS",
+    "privacy": "Your data never leaves this phone. There is no backup yet: uninstalling the app deletes it.",
+    "deleteAccountConfirm": "Delete this account? Its transactions are kept without an account."
+  },
+  "paste": {
+    "placeholder": "Paste one or more bank SMS here",
+    "import": "Add",
+    "result": "{{added}} added, {{skipped}} already recorded",
+    "nothing": "No transactions found in that text"
+  },
   "capture": {
     "androidIntro": "Masareef can read bank SMS on this phone. Messages never leave the device.",
     "grant": "Allow SMS access",

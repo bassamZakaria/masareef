@@ -29,7 +29,7 @@ function BudgetRow({ category, month, spent, limit }: { category: Category; mont
 
   return (
     <View style={{ gap: space.sm }}>
-      <Field label={t(`categories.${category}`)} value={text} onChangeText={setText} onEndEditing={commit} onSubmitEditing={commit}
+      <Field testID={`budget-${category}`} label={t(`categories.${category}`)} value={text} onChangeText={setText} onEndEditing={commit} onSubmitEditing={commit}
         keyboardType="decimal-pad" placeholder="—" error={invalid ? t("txn.invalidAmount") : null} />
       {limit > 0 ? (
         <>

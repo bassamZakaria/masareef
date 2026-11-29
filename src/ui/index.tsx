@@ -110,9 +110,9 @@ export function Row({ children, onPress, label }: { children: ReactNode; onPress
   );
 }
 
-export function Progress({ ratio }: { ratio: number }) {
+export function Progress({ ratio, neutral }: { ratio: number; neutral?: boolean }) {
   const c = useColors();
-  const color = ratio > 1 ? c.danger : ratio > 0.85 ? c.warning : c.accent;
+  const color = neutral ? c.accent : ratio > 1 ? c.danger : ratio > 0.85 ? c.warning : c.accent;
   return (
     <View
       accessibilityRole="progressbar"
@@ -155,3 +155,12 @@ const styles = StyleSheet.create({
   track: { height: 8, borderRadius: radius.sm, overflow: "hidden" },
   monthRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
 });
+
+export function HeaderAction({ title, onPress }: { title: string; onPress: () => void }) {
+  const c = useColors();
+  return (
+    <Pressable accessibilityRole="button" hitSlop={12} onPress={onPress} style={{ paddingHorizontal: space.sm }}>
+      <Text style={{ color: c.accent, fontSize: font.md, fontWeight: "600" }}>{title}</Text>
+    </Pressable>
+  );
+}
