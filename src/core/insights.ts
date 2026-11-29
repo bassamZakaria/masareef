@@ -1,3 +1,4 @@
+import { previousMonth } from "./dates";
 import { Category, Direction, type Budget, type Txn } from "./types";
 
 const HOME_CURRENCY = "EGP";
@@ -8,10 +9,6 @@ const isSpend = (t: Txn, month: string) =>
   t.currency === HOME_CURRENCY &&
   t.occurredOn.startsWith(month);
 
-export const previousMonth = (month: string): string => {
-  const [y, m] = month.split("-").map(Number);
-  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
-};
 
 export const monthSpend = (txns: Txn[], month: string): number =>
   txns.reduce((sum, t) => (isSpend(t, month) ? sum + t.amountPiastres : sum), 0);

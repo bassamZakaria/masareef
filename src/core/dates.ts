@@ -21,3 +21,5 @@ export function isIsoDate(s: string): boolean {
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   return d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3]);
 }
+
+export const previousMonth = (month: string): string => shiftMonth(month, -1);

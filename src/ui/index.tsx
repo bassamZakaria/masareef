@@ -24,11 +24,11 @@ export function Title({ children }: { children: ReactNode }) {
   return <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.xl, fontWeight: "700" }}>{children}</Text>;
 }
 
-export function Label({ children, soft, style, numberOfLines }: {
-  children: ReactNode; soft?: boolean; style?: StyleProp<TextStyle>; numberOfLines?: number;
+export function Label({ children, soft, style, numberOfLines, accessibilityLiveRegion }: {
+  children: ReactNode; soft?: boolean; style?: StyleProp<TextStyle>; numberOfLines?: number; accessibilityLiveRegion?: "polite" | "assertive";
 }) {
   const c = useColors();
-  return <Text numberOfLines={numberOfLines} style={[{ color: soft ? c.textSoft : c.text, fontSize: font.md }, style]}>{children}</Text>;
+  return <Text numberOfLines={numberOfLines} accessibilityLiveRegion={accessibilityLiveRegion} style={[{ color: soft ? c.textSoft : c.text, fontSize: font.md }, style]}>{children}</Text>;
 }
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
