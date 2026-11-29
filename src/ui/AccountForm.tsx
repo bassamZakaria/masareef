@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { parseAmount } from "@/core/dates";
+import { normalizeDigits, parseAmount } from "@/core/dates";
 import { AccountKind, BankId, type Account } from "@/core/types";
 import { space } from "@/theme";
 
@@ -54,12 +54,12 @@ export function AccountForm({ initial, submitLabel, onSubmit, onDelete }: {
           </ChipRow>
         </>
       ) : null}
-      <Field label={t("onboarding.accountName")} placeholder={t("onboarding.accountNamePlaceholder")} value={d.name}
+      <Field testID="field-name" label={t("onboarding.accountName")} placeholder={t("onboarding.accountNamePlaceholder")} value={d.name}
         onChangeText={(name) => setD({ ...d, name })} error={tried ? nameError : null} />
       {d.bank !== null ? (
-        <Field label={t("onboarding.last4")} value={last4} onChangeText={setLast4} keyboardType="number-pad" maxLength={4} error={tried ? last4Error : null} />
+        <Field testID="field-last4" label={t("onboarding.last4")} value={last4} onChangeText={(v) => setLast4(normalizeDigits(v))} keyboardType="number-pad" maxLength={4} error={tried ? last4Error : null} />
       ) : null}
-      <Field label={t("onboarding.openingBalance")} value={balance} onChangeText={setBalance} keyboardType="decimal-pad" error={tried ? balanceError : null} />
+      <Field testID="field-balance" label={t("onboarding.openingBalance")} value={balance} onChangeText={setBalance} keyboardType="decimal-pad" error={tried ? balanceError : null} />
       <Button title={submitLabel} onPress={submit} />
       {onDelete ? <Button title={t("common.delete")} kind={ButtonKind.Danger} onPress={onDelete} /> : null}
     </View>

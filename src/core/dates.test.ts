@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { isIsoDate, parseAmount, shiftMonth } from "./dates";
+import { isIsoDate, normalizeDigits, parseAmount, shiftMonth } from "./dates";
 
 test.each([
   ["250", 25000],
@@ -25,4 +25,10 @@ test("isIsoDate", () => {
   expect(isIsoDate("2026-09-03")).toBe(true);
   expect(isIsoDate("2026-02-30")).toBe(false);
   expect(isIsoDate("03-09-2026")).toBe(false);
+});
+
+test("normalizeDigits turns Arabic-Indic and Persian digits into ASCII", () => {
+  expect(normalizeDigits("٤٤١٧")).toBe("4417");
+  expect(normalizeDigits("۴۴۱۷")).toBe("4417");
+  expect(normalizeDigits("12a")).toBe("12a");
 });

@@ -29,7 +29,7 @@ export default function Paste() {
 
   return (
     <Screen>
-      <Field label={t("paste.placeholder")} value={text} onChangeText={setText} multiline style={{ minHeight: 160, paddingTop: space.md, textAlignVertical: "top" }} />
+      <Field testID="field-paste" label={t("paste.placeholder")} value={text} onChangeText={setText} multiline style={{ minHeight: 160, paddingTop: space.md, textAlignVertical: "top" }} />
       <Button title={t("paste.import")} disabled={!text.trim()} onPress={() => run(text)} />
       {result ? <Label accessibilityLiveRegion="polite">{result}</Label> : null}
     </Screen>

@@ -12,7 +12,7 @@ import { font, radius, space, useColors } from "@/theme";
 export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
   const c = useColors();
   const body = scroll ? (
-    <ScrollView contentContainerStyle={styles.screenBody} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+    <ScrollView contentContainerStyle={styles.screenBody} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" automaticallyAdjustKeyboardInsets>{children}</ScrollView>
   ) : (
     <View style={[styles.screenBody, { flex: 1 }]}>{children}</View>
   );

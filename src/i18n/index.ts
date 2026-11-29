@@ -3,7 +3,7 @@ import { getLocales } from "expo-localization";
 import * as Updates from "expo-updates";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import { I18nManager } from "react-native";
+import { DevSettings, I18nManager } from "react-native";
 
 import ar from "./ar.json";
 import en from "./en.json";
@@ -32,7 +32,8 @@ export async function applyLanguage(lang: Language): Promise<void> {
     I18nManager.allowRTL(rtl);
     I18nManager.forceRTL(rtl);
     // Layout direction only changes after a full reload.
-    await Updates.reloadAsync();
+    if (__DEV__) DevSettings.reload();
+    else await Updates.reloadAsync();
   }
 }
 

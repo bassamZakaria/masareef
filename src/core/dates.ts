@@ -9,7 +9,7 @@ export const shiftMonth = (month: string, delta: number): string => {
 };
 
 export function parseAmount(input: string): number | null {
-  const normalized = input.replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660)).replace(/[,\s]/g, "").replace("٫", ".");
+  const normalized = normalizeDigits(input).replace(/[,\s]/g, "").replace("٫", ".");
   if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return null;
   const piastres = Math.round(Number(normalized) * 100);
   return piastres > 0 ? piastres : null;
@@ -23,3 +23,6 @@ export function isIsoDate(s: string): boolean {
 }
 
 export const previousMonth = (month: string): string => shiftMonth(month, -1);
+
+export const normalizeDigits = (s: string): string =>
+  s.replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x06f0));
