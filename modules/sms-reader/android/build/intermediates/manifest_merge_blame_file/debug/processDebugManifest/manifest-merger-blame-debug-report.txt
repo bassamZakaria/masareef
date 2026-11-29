@@ -1,0 +1,35 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="dev.bassamzakaria.smsreader" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+7-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:2:3-68
+7-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:2:20-65
+8    <uses-permission android:name="android.permission.READ_SMS" />
+8-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:3:3-65
+8-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:3:20-62
+9
+10    <application>
+10-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:4:3-13:17
+11        <receiver
+11-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:5:5-12:16
+12            android:name="dev.bassamzakaria.smsreader.SmsReceiver"
+12-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:6:7-61
+13            android:exported="true"
+13-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:7:7-30
+14            android:permission="android.permission.BROADCAST_SMS" >
+14-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:8:7-60
+15            <intent-filter>
+15-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:9:7-11:23
+16                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+16-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:10:9-74
+16-->/Users/bassamsalah/My Data/Projects/masareef-wt-v1/modules/sms-reader/android/src/main/AndroidManifest.xml:10:17-71
+17            </intent-filter>
+18        </receiver>
+19    </application>
+20
+21</manifest>
