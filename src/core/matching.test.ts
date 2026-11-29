@@ -37,3 +37,8 @@ test("same last 4 at two banks picks the account of the message's bank", () => {
   const clash = [acct("hsbc-4417", BankId.HSBC, AccountKind.Card, "4417"), acct("nbe-4417", BankId.NBE, AccountKind.Account, "4417")];
   expect(matchAccount(txn("تم خصم 100 جم من حسابكم رقم 4417 عند X يوم 03-09 الرصيد المتاح 10.00"), clash)).toBe("nbe-4417");
 });
+
+test("a last 4 that only exists at another bank stays unassigned", () => {
+  const only = [acct("hsbc-4417", BankId.HSBC, AccountKind.Card, "4417")];
+  expect(matchAccount(txn("تم خصم 100 جم من حسابكم رقم 4417 عند X يوم 03-09 الرصيد المتاح 10.00"), only)).toBeNull();
+});

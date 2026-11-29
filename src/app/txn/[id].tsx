@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AccessibilityInfo, Alert } from "react-native";
 
@@ -27,7 +27,7 @@ export default function TxnScreen() {
   const [tried, setTried] = useState(false);
   const [categoryTouched, setCategoryTouched] = useState(!isNew);
   const [accountTouched, setAccountTouched] = useState(!isNew);
-  const [saving, setSaving] = useState(false);
+  const saving = useRef(false);
 
   useEffect(() => {
     if (isNew) return;
@@ -54,14 +54,14 @@ export default function TxnScreen() {
       AccessibilityInfo.announceForAccessibility(amountError ?? dateError ?? "");
       return;
     }
-    if (saving) return;
-    setSaving(true);
+    if (saving.current) return;
+    saving.current = true;
     try {
       await upsertTxn(db, { ...txn, accountId, amountPiastres: piastres, merchant: txn.merchant.trim() });
       refresh();
       router.back();
     } finally {
-      setSaving(false);
+      saving.current = false;
     }
   };
 

@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
-import { planIngest } from "@/core/ingest";
+import { countTransactions, planIngest } from "@/core/ingest";
 import type { Account, AccountKind, BankId, Budget, Category, Direction, Txn, TxnSource } from "@/core/types";
 
 export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
@@ -109,7 +109,7 @@ async function ingestNow(db: SQLiteDatabase, texts: string[], now: Date): Promis
       added += res.changes;
     }
   });
-  return { added, skipped: rows.length - added };
+  return { added, skipped: countTransactions(texts, now) - added };
 }
 
 export async function listBudgets(db: SQLiteDatabase, month: string): Promise<Budget[]> {

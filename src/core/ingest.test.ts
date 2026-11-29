@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import * as F from "./fixtures";
-import { planIngest } from "./ingest";
+import { countTransactions, planIngest } from "./ingest";
 import { AccountKind, BankId, Category, Direction, TxnSource, type Account } from "./types";
 
 const ACCOUNTS: Account[] = [
@@ -39,4 +39,10 @@ test("a pasted block with several alerts is split", () => {
 test("messages the user deleted are not planned again", () => {
   const [row] = planIngest([F.HSBC_CARD_PURCHASE], ACCOUNTS, F.NOW, id);
   expect(planIngest([F.HSBC_CARD_PURCHASE], ACCOUNTS, F.NOW, id, new Set([row.smsHash!]))).toEqual([]);
+});
+
+test("ignored messages are reported as skipped, not as nothing found", () => {
+  const [row] = planIngest([F.HSBC_CARD_PURCHASE], ACCOUNTS, F.NOW, id);
+  expect(countTransactions([F.HSBC_CARD_PURCHASE, F.HSBC_SECURITY_NOTICE], F.NOW)).toBe(1);
+  expect(row.smsHash).toBeTruthy();
 });

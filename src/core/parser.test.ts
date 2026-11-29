@@ -131,3 +131,7 @@ describe("review fixes", () => {
     expect(txn("تم خصم 100 جم من حسابكم رقم 3381 عند X يوم 31-02 الرصيد المتاح 10.00").occurredOn).toBe("2026-09-05");
   });
 });
+
+test("a debit that names where the money was credited is money out", () => {
+  expect(txn("HSBC: Your account has been debited EGP 500.00 on 01SEP26 and credited to account 5678.").direction).toBe(Direction.Out);
+});

@@ -3,6 +3,12 @@ import { matchAccount } from "./matching";
 import { parseSms, smsHash, splitMessages } from "./parser";
 import { ParsedKind, TxnSource, type Account, type Txn } from "./types";
 
+export function countTransactions(texts: string[], now: Date): number {
+  const hashes = new Set<string>();
+  for (const text of texts.flatMap(splitMessages)) if (parseSms(text, now)?.kind === ParsedKind.Txn) hashes.add(smsHash(text));
+  return hashes.size;
+}
+
 export function planIngest(
   texts: string[],
   accounts: Account[],

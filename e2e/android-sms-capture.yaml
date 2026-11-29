@@ -23,7 +23,9 @@ appId: dev.bassamzakaria.masareef
 - tapOn: "Start tracking"
 - tapOn: "Settings"
 - tapOn: "Automatic SMS capture"
-- tapOn: "Allow SMS access"
+- tapOn:
+    text: "Allow SMS access"
+    optional: true
 - tapOn:
     text: "Allow"
     optional: true

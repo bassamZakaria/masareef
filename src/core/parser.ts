@@ -79,9 +79,11 @@ function extractDirection(text: string, sign: string | null): Direction {
   if (sign === "+") return Direction.In;
   if (/تم\s*(?:إضافة|ايداع|إيداع)|لحسابكم/.test(text)) return Direction.In;
   if (/تم\s*خصم|من حسابكم|تم تنفيذ تحويل/.test(text)) return Direction.Out;
+  if (/\brefund|\breversal/i.test(text)) return Direction.In;
+  if (/has been used|withdraw|debited|transferred/i.test(text)) return Direction.Out;
   // "Credit Card" contains "credit": only the whole word "credited" may mark money coming in.
-  if (/\bcredited\b|\brefund|\breversal|deposit|salary|received/i.test(text)) return Direction.In;
-  if (/has been used|purchase|withdraw|debited|transferred/i.test(text)) return Direction.Out;
+  if (/\bcredited\b|deposit|salary|received/i.test(text)) return Direction.In;
+  if (/purchase/i.test(text)) return Direction.Out;
   return Direction.Out;
 }
 
