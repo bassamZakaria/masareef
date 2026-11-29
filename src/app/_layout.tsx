@@ -6,10 +6,18 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AppStateProvider, useAppState } from "@/app-state";
+import { useAndroidCapture } from "@/capture/useAndroidCapture";
+import { useIosCapture } from "@/capture/useIosCapture";
 import { DataProvider } from "@/db/DataProvider";
 import { useColors } from "@/theme";
 
 void SplashScreen.preventAutoHideAsync();
+
+function Capture() {
+  useIosCapture();
+  useAndroidCapture();
+  return null;
+}
 
 function Navigator() {
   const { ready, onboarded } = useAppState();
@@ -24,6 +32,8 @@ function Navigator() {
 
   const modal = { presentation: "modal" as const, headerShown: true, headerStyle: { backgroundColor: c.surface }, headerTintColor: c.accent, headerTitleStyle: { color: c.text } };
   return (
+    <>
+    {onboarded ? <Capture /> : null}
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
       <Stack.Protected guard={onboarded}>
         <Stack.Screen name="(tabs)" />
@@ -37,6 +47,7 @@ function Navigator() {
         <Stack.Screen name="onboarding/accounts" />
       </Stack.Protected>
     </Stack>
+    </>
   );
 }
 
