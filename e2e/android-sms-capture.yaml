@@ -1,0 +1,36 @@
+appId: dev.bassamzakaria.masareef
+---
+- launchApp:
+    clearState: true
+- tapOn: "English"
+- extendedWaitUntil:
+    visible: "Track your spending from your bank SMS"
+    timeout: 30000
+- tapOn: "Next"
+- tapOn: "Credit card"
+- tapOn:
+    id: "field-name"
+- inputText: "HSBC card"
+- hideKeyboard
+- tapOn:
+    id: "field-last4"
+- inputText: "4417"
+- hideKeyboard
+- tapOn: "Add account"
+- assertVisible: ".*4417"
+- scrollUntilVisible:
+    element: "Start tracking"
+- tapOn: "Start tracking"
+- tapOn: "Settings"
+- tapOn: "Automatic SMS capture"
+- tapOn:
+    text: "Allow SMS access"
+    optional: true
+- tapOn:
+    text: "Allow"
+    optional: true
+- tapOn:
+    text: "Allow"
+    optional: true
+- assertVisible: "SMS access is on. New bank messages are added automatically."
+- takeScreenshot: shots/08-android-capture

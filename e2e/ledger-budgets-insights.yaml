@@ -1,0 +1,55 @@
+appId: dev.bassamzakaria.masareef
+---
+- launchApp
+- tapOn:
+    text: "Open|فتح"
+    optional: true
+- extendedWaitUntil:
+    visible: "Spent this month"
+    timeout: 20000
+- tapOn: "Ledger"
+- tapOn: "Add transaction"
+- inputText: "250"
+- tapOn: "New transaction"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Merchant / person"
+    index: 1
+- inputText: "Starbucks Zamalek"
+- tapOn: "New transaction"
+- assertVisible: "Dining"
+- tapOn: "Save"
+- assertVisible: ".*Starbucks Zamalek.*"
+- takeScreenshot: shots/04-ledger
+- tapOn: ".*Starbucks Zamalek.*"
+- tapOn:
+    text: "Amount \\(EGP\\)"
+    index: 1
+- eraseText: 10
+- inputText: "0"
+- tapOn: "Transaction"
+- tapOn: "Save"
+- assertVisible: "Enter an amount above zero"
+- tapOn:
+    text: "Amount \\(EGP\\)"
+    index: 1
+- eraseText: 10
+- inputText: "300"
+- tapOn: "Transaction"
+- tapOn: "Save"
+- assertVisible: ".*300.*"
+- tapOn: "Budgets"
+- tapOn:
+    text: "Dining"
+    index: 1
+- inputText: "1000"
+- tapOn: "Set a monthly limit per category. Leave empty for no limit."
+- assertVisible: ".*300 of.*1,000"
+- takeScreenshot: shots/05-budgets
+- tapOn: "Insights"
+- assertVisible: "Where it went"
+- assertVisible: ".*Starbucks Zamalek.*"
+- takeScreenshot: shots/06-insights
+- tapOn: "Home"
+- assertVisible: ".*of.*1,000 budget"
+- takeScreenshot: shots/07-home

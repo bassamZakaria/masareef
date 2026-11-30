@@ -1,0 +1,1 @@
+export const useAndroidCapture = (): void => {};
