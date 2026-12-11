@@ -62,4 +62,4 @@ Bank formats live in `src/core/parser.ts`, tested against `src/core/fixtures.ts`
 
 ## Status
 
-Early, personal project. Not on the stores yet. Claude integration (an MCP server and a skill to analyse your spending) is planned.
+Early, personal project. Not on the stores yet. MCP integration (an MCP server and a skill to analyse your spending) is planned.
